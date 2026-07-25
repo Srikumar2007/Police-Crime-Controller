@@ -1,7 +1,7 @@
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy.orm import Session, joinedload
 from ..database import get_db
-from .. import crud, schemas
+from .. import crud, schemas, models
 from ..auth import get_current_user
 
 router = APIRouter()
@@ -16,6 +16,20 @@ def read_crime(crime_id: int, db: Session = Depends(get_db), current_user = Depe
     if db_crime is None:
         raise HTTPException(status_code=404, detail="Crime not found")
     return db_crime
+
+@router.get("/crime/{crime_id}/evidence")
+def read_crime_evidence(crime_id: int, db: Session = Depends(get_db), current_user = Depends(get_current_user)):
+    items = db.query(models.Evidence).filter(models.Evidence.crime_id == crime_id).all()
+    return [
+        {
+            "evidence_id": e.evidence_id,
+            "crime_id": e.crime_id,
+            "evidence_type": e.evidence_type,
+            "description": e.description,
+            "collected_date": str(e.collected_date) if e.collected_date else None,
+        }
+        for e in items
+    ]
 
 @router.get("/crimes", response_model=list[schemas.CrimeResponse])
 def read_crimes(skip: int = 0, limit: int = 100, crime_type: str = None, district: str = None, status: str = None, db: Session = Depends(get_db), current_user = Depends(get_current_user)):

@@ -4,6 +4,7 @@ sqlalchemy
 pymysql
 python-jose[cryptography]
 passlib[bcrypt]
+bcrypt
 python-multipart
 pandas
 python-dotenv

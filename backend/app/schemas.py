@@ -1,8 +1,8 @@
 from pydantic import BaseModel
-from datetime import date, time
-from typing import Optional
+from datetime import date, time, datetime
+from typing import Optional, List
 
-# Victim
+# ── Victim ──
 class VictimBase(BaseModel):
     name: str
     age: int
@@ -17,7 +17,7 @@ class VictimResponse(VictimBase):
     class Config:
         from_attributes = True
 
-# Offender
+# ── Offender ──
 class OffenderBase(BaseModel):
     name: str
     age: int
@@ -32,7 +32,7 @@ class OffenderResponse(OffenderBase):
     class Config:
         from_attributes = True
 
-# PoliceStation
+# ── PoliceStation ──
 class PoliceStationBase(BaseModel):
     station_name: str
     district: str
@@ -46,7 +46,7 @@ class PoliceStationResponse(PoliceStationBase):
     class Config:
         from_attributes = True
 
-# Location
+# ── Location ──
 class LocationBase(BaseModel):
     address: str
     city: str
@@ -62,7 +62,7 @@ class LocationResponse(LocationBase):
     class Config:
         from_attributes = True
 
-# Evidence
+# ── Evidence ──
 class EvidenceBase(BaseModel):
     crime_id: int
     evidence_type: str
@@ -77,7 +77,7 @@ class EvidenceResponse(EvidenceBase):
     class Config:
         from_attributes = True
 
-# Crime
+# ── Crime (flat for creation) ──
 class CrimeBase(BaseModel):
     crime_type: str
     crime_date: date
@@ -91,12 +91,26 @@ class CrimeBase(BaseModel):
 class CrimeCreate(CrimeBase):
     pass
 
-class CrimeResponse(CrimeBase):
+# ── Crime with nested relationships (for responses) ──
+class CrimeResponse(BaseModel):
     crime_id: int
+    crime_type: str
+    crime_date: date
+    crime_time: time
+    status: str
+    victim_id: int
+    offender_id: int
+    police_station_id: int
+    location_id: int
+    location: Optional[LocationResponse] = None
+    victim: Optional[VictimResponse] = None
+    offender: Optional[OffenderResponse] = None
+    police_station: Optional[PoliceStationResponse] = None
+
     class Config:
         from_attributes = True
 
-# User
+# ── User ──
 class UserCreate(BaseModel):
     username: str
     password: str
@@ -109,3 +123,7 @@ class Token(BaseModel):
 class LoginRequest(BaseModel):
     username: str
     password: str
+
+class ChangePasswordRequest(BaseModel):
+    old_password: str
+    new_password: str
