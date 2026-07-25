@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <polygon points="32,2 58,16 58,40 32,62 6,40 6,16" fill="#0B0F16" stroke="#C9A227" stroke-width="2"/>
-  <circle cx="32" cy="30" r="12" fill="none" stroke="#E4C567" stroke-width="2"/>
-  <text x="32" y="35" font-family="Oswald, sans-serif" font-size="13" fill="#E4C567" text-anchor="middle">KSP</text>
-</svg>
